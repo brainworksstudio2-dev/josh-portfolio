@@ -1,0 +1,58 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 249 250 251; /* #F9FAFB */
+    --foreground: 17 24 39;    /* #111827 */
+  }
+  
+  body {
+    background-color: #F9FAFB !important;
+    color: #111827 !important;
+    @apply antialiased overflow-x-hidden selection:bg-blue-600/10 selection:text-blue-600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer components {
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  .obsidian-glass {
+    @apply bg-white/70 backdrop-blur-2xl border border-black/5 shadow-sm;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-[6px];
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full transition-colors;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-blue-600;
+  }
+
+  .terminal-glow {
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.page-transition {
+  @apply transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)];
+}
